@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.match-card {
+  text-decoration: none;
+  display: block;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.match-card > div {
+  transition: transform 0.2s, box-shadow 0.2s;
+}

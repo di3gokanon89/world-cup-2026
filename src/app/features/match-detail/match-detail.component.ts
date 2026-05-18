@@ -3,107 +3,20 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../shared/services/api.service';
 import { Match } from '../../shared/models/team.model';
+import { CardModule } from 'primeng/card';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { TagModule } from 'primeng/tag';
+import { ButtonModule } from 'primeng/button';
+import { MessageModule } from 'primeng/message';
+import { I18nPipe } from '../../shared/pipes/i18n.pipe';
+import { I18nService } from '../../shared/services/i18n.service';
 
 @Component({
   selector: 'app-match-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
-  template: `
-    <div class="container mx-auto px-4 py-8">
-      <a routerLink="/matches" class="inline-flex items-center text-sky-600 hover:text-sky-700 mb-6">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Back to Matches
-      </a>
-
-      <div *ngIf="loading" class="text-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600 mx-auto"></div>
-        <p class="mt-4 text-slate-600">Loading match details...</p>
-      </div>
-
-      <div *ngIf="error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
-        {{ error }}
-      </div>
-
-      <div *ngIf="!loading && match" class="bg-white rounded-xl shadow-lg overflow-hidden">
-        <div class="bg-gradient-to-br from-slate-700 to-slate-900 p-8">
-          <div class="flex items-center justify-between mb-6">
-            <span *ngIf="match.stage" class="bg-white/20 text-white px-4 py-2 rounded-full">
-              {{ match.stage }}
-            </span>
-            <span *ngIf="match.status" class="bg-white/20 text-white px-4 py-2 rounded-full">
-              {{ match.status }}
-            </span>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <div class="text-center flex-1">
-              <div class="text-6xl mb-4">🏳️</div>
-              <h2 class="text-3xl font-bold text-white mb-2">{{ match.homeTeamName || 'TBD' }}</h2>
-            </div>
-            
-            <div class="text-center px-8">
-              <div class="text-5xl font-bold text-white mb-2">
-                {{ match.homeTeamScore ?? '-' }} : {{ match.awayTeamScore ?? '-' }}
-              </div>
-              <div class="text-slate-300 text-sm">FINAL SCORE</div>
-            </div>
-            
-            <div class="text-center flex-1">
-              <div class="text-6xl mb-4">🏳️</div>
-              <h2 class="text-3xl font-bold text-white mb-2">{{ match.awayTeamName || 'TBD' }}</h2>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-8">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-slate-50 p-6 rounded-lg">
-              <h3 class="text-lg font-bold text-slate-800 mb-4">Match Information</h3>
-              <div class="space-y-3">
-                <div class="flex justify-between">
-                  <span class="text-slate-600">Date</span>
-                  <span class="font-medium text-slate-800">{{ match.matchDate | date:'full' }}</span>
-                </div>
-                <div *ngIf="match.group" class="flex justify-between">
-                  <span class="text-slate-600">Group</span>
-                  <span class="font-medium text-slate-800">{{ match.group }}</span>
-                </div>
-                <div *ngIf="match.matchDay" class="flex justify-between">
-                  <span class="text-slate-600">Match Day</span>
-                  <span class="font-medium text-slate-800">{{ match.matchDay }}</span>
-                </div>
-                <div *ngIf="match.referee" class="flex justify-between">
-                  <span class="text-slate-600">Referee</span>
-                  <span class="font-medium text-slate-800">{{ match.referee }}</span>
-                </div>
-                <div *ngIf="match.attendance" class="flex justify-between">
-                  <span class="text-slate-600">Attendance</span>
-                  <span class="font-medium text-slate-800">{{ match.attendance?.toLocaleString() }}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-slate-50 p-6 rounded-lg">
-              <h3 class="text-lg font-bold text-slate-800 mb-4">Venue</h3>
-              <div class="space-y-3">
-                <div class="flex justify-between">
-                  <span class="text-slate-600">Stadium</span>
-                  <span class="font-medium text-slate-800">{{ match.stadiumName || 'TBD' }}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `,
-  styles: `
-    :host {
-      display: block;
-    }
-  `
+  imports: [CommonModule, RouterLink, CardModule, ProgressSpinnerModule, TagModule, ButtonModule, MessageModule, I18nPipe],
+  templateUrl: './match-detail.component.html',
+  styleUrls: ['./match-detail.component.scss']
 })
 export class MatchDetailComponent implements OnInit {
   match: Match | null = null;
@@ -111,8 +24,9 @@ export class MatchDetailComponent implements OnInit {
   error: string | null = null;
 
   constructor(
-    private route: ActivatedRoute,
-    private apiService: ApiService
+    private readonly route: ActivatedRoute,
+    private readonly apiService: ApiService,
+    private readonly i18nService: I18nService
   ) {}
 
   ngOnInit(): void {
@@ -139,5 +53,34 @@ export class MatchDetailComponent implements OnInit {
         console.error('Error loading match:', err);
       }
     });
+  }
+
+  formatGroupLabel(group: string): string {
+    return `${this.i18nService.translate('matchDetail.group')} ${group}`;
+  }
+
+  formatStageLabel(stage: string): string {
+    if (!stage) return stage;
+    
+    const translation = this.i18nService.translate(`matches.stage.${stage}`);
+    
+    if (translation && translation !== `matches.stage.${stage}`) {
+      return translation;
+    }
+    
+    return stage;
+  }
+
+  formatTeamName(teamName: string | undefined): string {
+    if (!teamName) return '';
+    
+    const teamKey = teamName.toLowerCase().replaceAll(' ', '_');
+    const translation = this.i18nService.translate(`teamNames.${teamKey}`);
+    
+    if (translation && translation !== `teamNames.${teamKey}`) {
+      return translation;
+    }
+    
+    return teamName;
   }
 }

@@ -1,0 +1,57 @@
+<div class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-8">{{ 'stadiums.title' | i18n }}</h1>
+
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+
+    @if (error) {
+      <p-message severity="error">{{ error }}</p-message>
+    }
+
+    @if (!loading && !error && stadiums.length === 0) {
+      <p-card class="text-center py-12">
+        <p class="text-xl mb-4 text-slate-600">{{ 'stadiums.noStadiums' | i18n }}</p>
+        <p class="text-sm text-slate-600">{{ 'stadiums.checkLater' | i18n }}</p>
+      </p-card>
+    }
+
+    @if (!loading && stadiums.length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (stadium of stadiums; track stadium.id) {
+          <p-card class="shadow-md hover:shadow-lg transition-all">
+            <ng-template pTemplate="header">
+              <div class="bg-gradient-to-br from-slate-700 to-slate-900 -m-6 mb-4 p-6">
+                <div class="text-5xl mb-3">
+                    @if (stadium.image) {
+                      <img [src]="'assets/images/stadiums/' + stadium.image" [alt]="stadium.name" class="w-full h-48 object-cover rounded">
+                    }
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-1">{{ stadium.name }}</h2>
+                <p class="text-slate-300">{{ stadium.city }}, {{ stadium.country }}</p>
+              </div>
+            </ng-template>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-600">{{ 'stadiums.capacity' | i18n }}</span>
+                <span class="font-bold text-slate-800">{{ stadium.capacity.toLocaleString() }}</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-600">{{ 'stadiums.matches' | i18n }}</span>
+                <span class="font-bold text-slate-800">{{ stadium.matchesScheduled || 0 }}</span>
+              </div>
+              @if (stadium.latitude && stadium.longitude) {
+                <div class="text-sm text-slate-500">
+                  <p>📍 {{ stadium.latitude.toFixed(4) }}, {{ stadium.longitude.toFixed(4) }}</p>
+                </div>
+              }
+            </div>
+          </p-card>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold mb-8 text-slate-800">{{ 'knockout.title' | i18n }}</h1>
+
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+
+    @if (error) {
+      <p-message severity="error">{{ error }}</p-message>
+    }
+
+    @if (!loading && !error) {
+      <div class="bracket-container">
+        @for (round of rounds; track round.key) {
+          <div class="round" [class.round-centered]="round.key !== 'round16'">
+            <h2 class="round-title">{{ round.name }}</h2>
+            <div class="matches">
+              @for (match of round.matches; track match.id) {
+                <div class="match">
+                  <div class="match-card">
+                    <div class="match-date">{{ match.matchDate }}</div>
+                    <div class="teams">
+                      <div class="team home">
+                        <span class="team-name">{{ formatTeamName(match.homeTeam) || ('common.tbd' | i18n) }}</span>
+                        @if (match.homeTeamScore !== undefined) {
+                          <span class="score">{{ match.homeTeamScore }}</span>
+                        }
+                      </div>
+                      <div class="team away">
+                        <span class="team-name">{{ formatTeamName(match.awayTeam) || ('common.tbd' | i18n) }}</span>
+                        @if (match.awayTeamScore !== undefined) {
+                          <span class="score">{{ match.awayTeamScore }}</span>
+                        }
+                      </div>
+                    </div>
+                    @if (match.stadium) {
+                      <div class="stadium">{{ match.stadium }}</div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

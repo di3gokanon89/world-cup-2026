@@ -1,0 +1,123 @@
+<div class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <p-button 
+      icon="pi pi-arrow-left" 
+      label="{{ 'matchDetail.backToMatches' | i18n }}" 
+      routerLink="/matches"
+      class="mb-6"
+    ></p-button>
+
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+
+    @if (error) {
+      <p-message severity="error">{{ error }}</p-message>
+    }
+
+    @if (!loading && match) {
+      <div class="space-y-6">
+        <!-- Match Header -->
+        <p-card class="bg-gradient-to-r from-sky-600 to-blue-800 text-white">
+          <div class="flex items-center justify-between gap-6">
+            <div class="text-center flex-1">
+              <div class="flex justify-center mb-4">
+                @if (match.homeTeamFlag) {
+                  <img [src]="'assets/images/teams/' + match.homeTeamFlag + '.png'" [alt]="match.homeTeamName" class="w-18 h-12 object-cover rounded">
+                }
+              </div>
+              <h2 class="text-3xl font-bold">{{ formatTeamName(match.homeTeamName) || ('common.tbd' | i18n) }}</h2>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold mb-2">VS</div>
+              @if (match.homeTeamScore !== undefined && match.awayTeamScore !== undefined) {
+                <div class="text-5xl font-bold">
+                  {{ match.homeTeamScore }} - {{ match.awayTeamScore }}
+                </div>
+              }
+            </div>
+            <div class="text-center flex-1">
+              <div class="flex justify-center mb-4">
+                @if (match.awayTeamFlag) {
+                  <img [src]="'assets/images/teams/' + match.awayTeamFlag + '.png'" [alt]="match.awayTeamName" class="w-18 h-12 object-cover rounded">
+                }
+              </div>
+              <h2 class="text-3xl font-bold">{{ formatTeamName(match.awayTeamName) || ('common.tbd' | i18n) }}</h2>
+            </div>
+          </div>
+        </p-card>
+
+        <!-- Match Info -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <p-card header="{{ 'matchDetail.matchInfo' | i18n }}">
+            <div class="space-y-3">
+              @if (match.stage) {
+                <div class="flex justify-between">
+                  <span class="text-slate-600">{{ 'matchDetail.stage' | i18n }}</span>
+                  <p-tag [value]="formatStageLabel(match.stage)"></p-tag>
+                </div>
+              }
+              @if (match.group) {
+                <div class="flex justify-between">
+                  <span class="text-slate-600">{{ 'matchDetail.group' | i18n }}</span>
+                  <p-tag [value]="formatGroupLabel(match.group)" severity="info"></p-tag>
+                </div>
+              }
+              @if (match.status) {
+                <div class="flex justify-between">
+                  <span class="text-slate-600">{{ 'matchDetail.status' | i18n }}</span>
+                  <p-tag [value]="match.status" severity="warning"></p-tag>
+                </div>
+              }
+              @if (match.matchDate) {
+                <div class="flex justify-between">
+                  <span class="text-slate-600">{{ 'matchDetail.date' | i18n }}</span>
+                  <span class="font-medium text-slate-800">{{ match.matchDate | date:'full' }}</span>
+                </div>
+              }
+            </div>
+          </p-card>
+
+          <p-card header="{{ 'matchDetail.venue' | i18n }}">
+            <div class="space-y-3">
+              <div class="flex justify-between">
+                <span class="text-slate-600">{{ 'matchDetail.stadium' | i18n }}</span>
+                <span class="font-medium text-slate-800">{{ match.stadiumName || ('common.tbd' | i18n) }}</span>
+              </div>
+              @if (match.referee) {
+                <div class="flex justify-between">
+                  <span class="text-slate-600">{{ 'matchDetail.referee' | i18n }}</span>
+                  <span class="font-medium text-slate-800">{{ match.referee }}</span>
+                </div>
+              }
+              @if (match.attendance) {
+                <div class="flex justify-between">
+                  <span class="text-slate-600">{{ 'matchDetail.attendance' | i18n }}</span>
+                  <span class="font-medium text-slate-800">{{ match.attendance.toLocaleString() }}</span>
+                </div>
+              }
+            </div>
+          </p-card>
+        </div>
+
+        <!-- Score Details -->
+        @if (match.homeTeamScore !== undefined && match.awayTeamScore !== undefined) {
+          <p-card header="{{ 'matchDetail.scoreDetails' | i18n }}">
+            <div class="grid grid-cols-2 gap-8">
+              <div class="text-center">
+                <h3 class="text-xl font-bold text-slate-800 mb-2">{{ formatTeamName(match.homeTeamName) || ('matchDetail.homeTeam' | i18n) }}</h3>
+                <div class="text-6xl font-bold text-sky-600">{{ match.homeTeamScore }}</div>
+              </div>
+              <div class="text-center">
+                <h3 class="text-xl font-bold text-slate-800 mb-2">{{ formatTeamName(match.awayTeamName) || ('matchDetail.awayTeam' | i18n) }}</h3>
+                <div class="text-6xl font-bold text-sky-600">{{ match.awayTeamScore }}</div>
+              </div>
+            </div>
+          </p-card>
+        }
+      </div>
+    }
+  </div>
+</div>

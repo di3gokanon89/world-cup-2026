@@ -1,0 +1,69 @@
+<div class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold mb-8 text-slate-800">{{ 'matches.title' | i18n }}</h1>
+
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+
+    @if (error) {
+      <p-message severity="error">{{ error }}</p-message>
+    }
+
+    @if (!loading && !error && matches.length === 0) {
+      <p-card class="text-center py-12">
+        <p class="text-xl mb-4 text-slate-600">{{ 'matches.noMatches' | i18n }}</p>
+        <p class="text-sm text-slate-600">{{ 'matches.checkLater' | i18n }}</p>
+      </p-card>
+    }
+
+    @if (!loading && matches.length > 0) {
+      @for (date of getDateKeys(); track date) {
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-slate-800 mb-4">{{ date }}</h2>
+          <div class="flex flex-col gap-4">
+            @for (match of groupedMatches[date]; track match.id) {
+              <a [routerLink]="['/matches', match.id]" class="match-card">
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer border border-slate-200">
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 flex-1">
+                      @if (match.homeTeamFlag) {
+                        <img [src]="'assets/images/teams/' + match.homeTeamFlag + '.png'" [alt]="match.homeTeamName" class="w-10 h-8 object-cover rounded">
+                      }
+                      <p class="font-semibold">{{ formatTeamName(match.homeTeamName) || ('common.tbd' | i18n) }}</p>
+                    </div>
+                    <div class="text-center px-4">
+                      <p class="text-lg font-bold text-slate-700 mb-1">{{ formatMatchTime(match.matchDate) }}</p>
+                      <span class="text-2xl font-bold text-slate-400">VS</span>
+                    </div>
+                    <div class="flex items-center gap-3 flex-1 justify-end">
+                      <p class="font-semibold">{{ formatTeamName(match.awayTeamName) || ('common.tbd' | i18n) }}</p>
+                      @if (match.awayTeamFlag) {
+                        <img [src]="'assets/images/teams/' + match.awayTeamFlag + '.png'" [alt]="match.awayTeamName" class="w-10 h-8 object-cover rounded">
+                      }
+                    </div>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-200">
+                    <div class="flex flex-wrap gap-2 justify-center">
+                      @if (match.stage) {
+                        <p-tag [value]="formatStageLabel(match.stage)" class="text-xs"></p-tag>
+                      }
+                      @if (match.group) {
+                        <p-tag [value]="formatGroupLabel(match.group)" severity="info" class="text-xs"></p-tag>
+                      }
+                    </div>
+                    <p class="text-center text-sm text-slate-600 mt-2">
+                      <i class="pi pi-map-marker mr-1"></i>{{ match.stadiumName || ('common.tbd' | i18n) }}
+                    </p>
+                  </div>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

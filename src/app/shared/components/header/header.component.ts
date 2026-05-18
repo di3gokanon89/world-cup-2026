@@ -1,94 +1,68 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MenubarModule } from 'primeng/menubar';
+import { MenuItem } from 'primeng/api';
+import { I18nService, Language } from '../../services/i18n.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
-  template: `
-    <header class="bg-gradient-to-r from-sky-600 to-blue-800 shadow-lg">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center justify-between h-16">
-          <div class="flex items-center space-x-2">
-            <span class="text-white text-2xl font-bold">⚽</span>
-            <a routerLink="/home" class="text-white text-xl font-bold hover:text-sky-200 transition-colors">
-              World Cup 2026
-            </a>
-          </div>
-          
-          <nav class="hidden md:flex space-x-6">
-            <a 
-              routerLink="/home" 
-              routerLinkActive="text-sky-200"
-              class="text-white hover:text-sky-200 transition-colors font-medium"
-            >
-              Home
-            </a>
-            <a 
-              routerLink="/teams" 
-              routerLinkActive="text-sky-200"
-              class="text-white hover:text-sky-200 transition-colors font-medium"
-            >
-              Teams
-            </a>
-            <a 
-              routerLink="/matches" 
-              routerLinkActive="text-sky-200"
-              class="text-white hover:text-sky-200 transition-colors font-medium"
-            >
-              Matches
-            </a>
-            <a 
-              routerLink="/standings" 
-              routerLinkActive="text-sky-200"
-              class="text-white hover:text-sky-200 transition-colors font-medium"
-            >
-              Standings
-            </a>
-            <a 
-              routerLink="/stadiums" 
-              routerLinkActive="text-sky-200"
-              class="text-white hover:text-sky-200 transition-colors font-medium"
-            >
-              Stadiums
-            </a>
-          </nav>
-
-          <button 
-            (click)="toggleMobileMenu()"
-            class="md:hidden text-white hover:text-sky-200 focus:outline-none"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Mobile menu -->
-        <div *ngIf="isMobileMenuOpen" class="md:hidden pb-4">
-          <nav class="flex flex-col space-y-2">
-            <a routerLink="/home" class="text-white hover:text-sky-200 transition-colors py-2">Home</a>
-            <a routerLink="/teams" class="text-white hover:text-sky-200 transition-colors py-2">Teams</a>
-            <a routerLink="/matches" class="text-white hover:text-sky-200 transition-colors py-2">Matches</a>
-            <a routerLink="/standings" class="text-white hover:text-sky-200 transition-colors py-2">Standings</a>
-            <a routerLink="/stadiums" class="text-white hover:text-sky-200 transition-colors py-2">Stadiums</a>
-          </nav>
-        </div>
-      </div>
-    </header>
-  `,
-  styles: `
-    :host {
-      display: block;
-    }
-  `
+  imports: [RouterLink, MenubarModule],
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
-  isMobileMenuOpen = false;
+  items: MenuItem[] = [];
+  currentLanguage: Language = 'en';
 
-  constructor(private router: Router) {}
+  constructor(
+    private readonly router: Router,
+    public readonly i18nService: I18nService
+  ) {
+    this.currentLanguage = this.i18nService.getLanguage();
+    this.updateMenuItems();
+    this.i18nService.getLanguage$().subscribe(() => {
+      this.updateMenuItems();
+    });
+  }
 
-  toggleMobileMenu(): void {
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  updateMenuItems(): void {
+    this.items = [
+      {
+        label: this.i18nService.translate('header.home'),
+        icon: 'pi pi-home',
+        routerLink: ['/home']
+      },
+      {
+        label: this.i18nService.translate('header.teams'),
+        icon: 'pi pi-users',
+        routerLink: ['/teams']
+      },
+      {
+        label: this.i18nService.translate('header.matches'),
+        icon: 'pi pi-calendar',
+        routerLink: ['/matches']
+      },
+      {
+        label: this.i18nService.translate('header.standings'),
+        icon: 'pi pi-chart-bar',
+        routerLink: ['/standings']
+      },
+      {
+        label: this.i18nService.translate('header.stadiums'),
+        icon: 'pi pi-building',
+        routerLink: ['/stadiums']
+      },
+      {
+        label: this.i18nService.translate('header.knockout'),
+        icon: 'pi pi-trophy',
+        routerLink: ['/knockout']
+      }
+    ];
+  }
+
+  switchLanguage(language: Language): void {
+    this.i18nService.setLanguage(language);
+    this.currentLanguage = language;
   }
 }

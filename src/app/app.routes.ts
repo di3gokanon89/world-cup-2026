@@ -35,6 +35,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/stadiums/stadiums.component').then(m => m.StadiumsComponent)
   },
   {
+    path: 'knockout',
+    loadComponent: () => import('./features/knockout/knockout.component').then(m => m.KnockoutComponent)
+  },
+  {
     path: '**',
     redirectTo: '/home'
   }

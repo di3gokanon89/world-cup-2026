@@ -1,82 +1,31 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ApiService } from '../../shared/services/api.service';
 import { Team } from '../../shared/models/team.model';
+import { TableModule } from 'primeng/table';
+import { CardModule } from 'primeng/card';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { TagModule } from 'primeng/tag';
+import { MessageModule } from 'primeng/message';
+import { I18nPipe } from '../../shared/pipes/i18n.pipe';
+import { I18nService } from '../../shared/services/i18n.service';
 
 @Component({
   selector: 'app-standings',
   standalone: true,
-  imports: [CommonModule],
-  template: `
-    <div class="container mx-auto px-4 py-8">
-      <h1 class="text-4xl font-bold mb-8 text-slate-800">Group Standings</h1>
-      
-      <div *ngIf="loading" class="text-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600 mx-auto"></div>
-        <p class="mt-4 text-slate-600">Loading standings...</p>
-      </div>
-
-      <div *ngIf="error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
-        {{ error }}
-      </div>
-
-      <div *ngIf="!loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div *ngFor="let group of groups" class="bg-white rounded-xl shadow-md overflow-hidden">
-          <div class="bg-gradient-to-r from-sky-500 to-blue-600 p-4">
-            <h2 class="text-2xl font-bold text-white">Group {{ group }}</h2>
-          </div>
-          <div class="p-4">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="border-b border-slate-200">
-                  <th class="text-left py-2 text-slate-600">#</th>
-                  <th class="text-left py-2 text-slate-600">Team</th>
-                  <th class="text-center py-2 text-slate-600">P</th>
-                  <th class="text-center py-2 text-slate-600">W</th>
-                  <th class="text-center py-2 text-slate-600">D</th>
-                  <th class="text-center py-2 text-slate-600">L</th>
-                  <th class="text-center py-2 text-slate-600">PTS</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr 
-                  *ngFor="let team of getTeamsByGroup(group); let i = index"
-                  class="border-b border-slate-100 hover:bg-slate-50"
-                  [class.bg-sky-50]="i < 2"
-                >
-                  <td class="py-2 font-bold">{{ i + 1 }}</td>
-                  <td class="py-2">
-                    <div class="flex items-center gap-2">
-                      <span class="text-xl">{{ team.flag || '🏳️' }}</span>
-                      <span class="font-medium text-slate-800">{{ team.name }}</span>
-                    </div>
-                  </td>
-                  <td class="text-center py-2">{{ team.matchesPlayed || 0 }}</td>
-                  <td class="text-center py-2 text-green-600 font-bold">{{ team.wins || 0 }}</td>
-                  <td class="text-center py-2 text-slate-600">{{ team.draws || 0 }}</td>
-                  <td class="text-center py-2 text-red-600">{{ team.losses || 0 }}</td>
-                  <td class="text-center py-2 font-bold text-sky-600">{{ team.points || 0 }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  `,
-  styles: `
-    :host {
-      display: block;
-    }
-  `
+  imports: [TableModule, CardModule, ProgressSpinnerModule, TagModule, MessageModule, I18nPipe],
+  templateUrl: './standings.component.html',
+  styleUrls: ['./standings.component.scss']
 })
 export class StandingsComponent implements OnInit {
-  allTeams: Team[] = [];
+  teams: Team[] = [];
+  groupedTeams: { [key: string]: Team[] } = {};
   loading = true;
   error: string | null = null;
-  groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private readonly apiService: ApiService,
+    private readonly i18nService: I18nService
+  ) {}
 
   ngOnInit(): void {
     this.loadStandings();
@@ -85,11 +34,33 @@ export class StandingsComponent implements OnInit {
   loadStandings(): void {
     this.loading = true;
     this.error = null;
-    
+
     this.apiService.getTeams().subscribe({
       next: (response) => {
+        console.log('API Response:', response);
         if (response.success && response.data) {
-          this.allTeams = response.data;
+          const teamsWithFlags = response.data.map(team => ({
+            ...team,
+            flag: team.flag ? `assets/images/teams/${team.flag.toLowerCase()}.png` : ''
+          }));
+
+          const sortedTeams = [...teamsWithFlags].sort((a: Team, b: Team) => {
+            if (!a.points || !b.points) return 0;
+            return b.points - a.points;
+          });
+
+          this.teams = sortedTeams;
+          console.log('Teams with flags:', this.teams);
+
+          this.groupedTeams = this.teams.reduce((groups, team) => {
+            const group = team.group || 'Unknown';
+            if (!groups[group]) {
+              groups[group] = [];
+            }
+            groups[group].push(team);
+            return groups;
+          }, {} as { [key: string]: Team[] });
+          console.log('Grouped teams:', this.groupedTeams);
         }
         this.loading = false;
       },
@@ -101,17 +72,20 @@ export class StandingsComponent implements OnInit {
     });
   }
 
-  getTeamsByGroup(group: string): Team[] {
-    return this.allTeams
-      .filter(team => team.group === group)
-      .sort((a, b) => {
-        if ((b.points || 0) !== (a.points || 0)) {
-          return (b.points || 0) - (a.points || 0);
-        }
-        if ((b.goalDifference || 0) !== (a.goalDifference || 0)) {
-          return (b.goalDifference || 0) - (a.goalDifference || 0);
-        }
-        return (b.goalsFor || 0) - (a.goalsFor || 0);
-      });
+  getGroupKeys(): string[] {
+    return Object.keys(this.groupedTeams).sort((a, b) => a.localeCompare(b));
+  }
+
+  formatTeamName(teamName: string | undefined): string {
+    if (!teamName) return '';
+    
+    const teamKey = teamName.toLowerCase().replaceAll(' ', '_');
+    const translation = this.i18nService.translate(`teamNames.${teamKey}`);
+    
+    if (translation && translation !== `teamNames.${teamKey}`) {
+      return translation;
+    }
+    
+    return teamName;
   }
 }

@@ -40,8 +40,10 @@ export interface Match {
   id?: number;
   homeTeamId: number;
   homeTeamName?: string;
+  homeTeamFlag?: string;
   awayTeamId: number;
   awayTeamName?: string;
+  awayTeamFlag?: string;
   matchDate: string;
   stadiumId: number;
   stadiumName?: string;
@@ -73,4 +75,21 @@ export interface ApiResponse<T> {
   data?: T;
   error?: string;
   timestamp?: string;
+}
+
+export interface KnockoutMatch {
+  id?: number;
+  round: string;
+  roundName: string;
+  matchDate: string;
+  homeTeam?: string;
+  awayTeam?: string;
+  homeTeamFlag?: string;
+  awayTeamFlag?: string;
+  homeTeamScore?: number;
+  awayTeamScore?: number;
+  stadium?: string;
+  winner?: string;
+  nextMatchId?: number;
+  position?: 'top' | 'bottom';
 }

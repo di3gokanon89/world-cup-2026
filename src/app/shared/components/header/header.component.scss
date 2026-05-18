@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.custom-header {
+  background: linear-gradient(to right, #1e3a8a, #0f172a);
+}
+
+.custom-header ::ng-deep .p-menubar {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+}
+
+.custom-header ::ng-deep .p-menubar .p-menuitem-link {
+  color: white;
+}
+
+.custom-header ::ng-deep .p-menubar .p-menuitem-link:hover {
+  color: #7dd3fc;
+}

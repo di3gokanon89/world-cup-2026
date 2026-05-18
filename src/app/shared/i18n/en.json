@@ -1,0 +1,187 @@
+{
+  "app": {
+    "title": "World Cup 2026"
+  },
+  "home": {
+    "hero": {
+      "title": "World Cup 2026",
+      "subtitle": "Experience the excitement of the biggest football tournament",
+      "exploreTeams": "Explore Teams",
+      "viewMatches": "View Matches"
+    },
+    "features": {
+      "title": "Tournament Features",
+      "teams": {
+        "title": "48 Teams",
+        "description": "The biggest World Cup ever with 48 participating nations competing for glory."
+      },
+      "stadiums": {
+        "title": "16 Stadiums",
+        "description": "Matches will be played across 16 state-of-the-art stadiums in the United States, Canada, and Mexico."
+      },
+      "matches": {
+        "title": "104 Matches",
+        "description": "An expanded tournament format with 104 exciting matches to determine the world champion."
+      }
+    },
+    "stats": {
+      "title": "Tournament Stats",
+      "teams": "Teams",
+      "matches": "Matches",
+      "stadiums": "Stadiums",
+      "countries": "Countries"
+    }
+  },
+  "header": {
+    "home": "Home",
+    "teams": "Teams",
+    "matches": "Matches",
+    "standings": "Standings",
+    "stadiums": "Stadiums",
+    "knockout": "Knockout"
+  },
+  "matches": {
+    "title": "Matches",
+    "noMatches": "No matches found",
+    "checkLater": "Check back later for updates",
+    "loading": "Loading matches...",
+    "group": "Group",
+    "stage": {
+      "groupStage": "Group Stage",
+      "group_stage": "Group Stage",
+      "GROUP_STAGE": "Group Stage",
+      "round16": "Round of 16",
+      "round_16": "Round of 16",
+      "ROUND_16": "Round of 16",
+      "quarter": "Quarter-finals",
+      "quarter_finals": "Quarter-finals",
+      "QUARTER_FINALS": "Quarter-finals",
+      "semi": "Semi-finals",
+      "semi_finals": "Semi-finals",
+      "SEMI_FINALS": "Semi-finals",
+      "final": "Final",
+      "FINAL": "Final",
+      "thirdPlace": "Third Place Play-off",
+      "third_place": "Third Place Play-off",
+      "THIRD_PLACE": "Third Place Play-off"
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "noTeams": "No teams found",
+    "checkLater": "Check back later for updates",
+    "team": "Team",
+    "country": "Country",
+    "coach": "Coach",
+    "fifaRanking": "FIFA Ranking",
+    "worldCupWins": "World Cup Wins",
+    "actions": "Actions"
+  },
+  "standings": {
+    "title": "Standings",
+    "noGroups": "No groups found",
+    "noStandings": "No standings found",
+    "checkLater": "Check back later for updates",
+    "played": "Played",
+    "won": "Won",
+    "drawn": "Drawn",
+    "lost": "Lost",
+    "gf": "GF",
+    "ga": "GA",
+    "gd": "GD",
+    "points": "Points",
+    "legend": {
+      "title": "Legend",
+      "q": "Qualified",
+      "e": "Eliminated"
+    }
+  },
+  "stadiums": {
+    "title": "Stadiums",
+    "noStadiums": "No stadiums found",
+    "checkLater": "Check back later for updates",
+    "capacity": "Capacity",
+    "matches": "Matches",
+    "city": "City",
+    "country": "Country"
+  },
+  "knockout": {
+    "title": "Knockout Stage",
+    "round16": "Round of 16",
+    "quarter": "Quarter-finals",
+    "semi": "Semi-finals",
+    "final": "Final",
+    "thirdPlace": "Third Place Play-off",
+    "loading": "Loading knockout stage...",
+    "error": "Failed to load knockout stage. Please try again later."
+  },
+  "matchDetail": {
+    "backToMatches": "Back to Matches",
+    "matchInfo": "Match Information",
+    "stage": "Stage",
+    "group": "Group",
+    "status": "Status",
+    "date": "Date",
+    "venue": "Venue",
+    "stadium": "Stadium",
+    "referee": "Referee",
+    "attendance": "Attendance",
+    "scoreDetails": "Score Details",
+    "homeTeam": "Home Team",
+    "awayTeam": "Away Team"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred. Please try again later.",
+    "tbd": "TBD",
+    "vs": "VS"
+  },
+  "teamNames": {
+    "argentina": "Argentina",
+    "australia": "Australia",
+    "belgium": "Belgium",
+    "brazil": "Brazil",
+    "cameroon": "Cameroon",
+    "canada": "Canada",
+    "cape_verde": "Cape Verde",
+    "costa_rica": "Costa Rica",
+    "croatia": "Croatia",
+    "czech_republic": "Czech Republic",
+    "denmark": "Denmark",
+    "dr_congo": "DR Congo",
+    "ecuador": "Ecuador",
+    "egypt": "Egypt",
+    "england": "England",
+    "france": "France",
+    "germany": "Germany",
+    "ghana": "Ghana",
+    "iran": "Iran",
+    "ivory_coast": "Ivory Coast",
+    "italy": "Italy",
+    "japan": "Japan",
+    "jordan": "Jordan",
+    "mexico": "Mexico",
+    "morocco": "Morocco",
+    "netherlands": "Netherlands",
+    "new_zealand": "New Zealand",
+    "norway": "Norway",
+    "panama": "Panama",
+    "poland": "Poland",
+    "portugal": "Portugal",
+    "saudi_arabia": "Saudi Arabia",
+    "scotland": "Scotland",
+    "senegal": "Senegal",
+    "serbia": "Serbia",
+    "south_africa": "South Africa",
+    "south_korea": "South Korea",
+    "spain": "Spain",
+    "sweden": "Sweden",
+    "switzerland": "Switzerland",
+    "tunisia": "Tunisia",
+    "turkey": "Turkey",
+    "usa": "United States",
+    "united_states": "United States",
+    "uruguay": "Uruguay",
+    "wales": "Wales"
+  }
+}

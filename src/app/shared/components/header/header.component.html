@@ -1,0 +1,36 @@
+<p-menubar [model]="items" class="custom-header">
+  <ng-template pTemplate="start">
+    <div class="flex items-center gap-2">
+      <img src="assets/images/logo/logo-wc-2026.png" alt="FIFA World Cup 2026" class="h-8 w-auto">
+      <a routerLink="/home" class="text-white text-xl font-bold hover:text-sky-200 transition-colors no-underline">
+        {{ i18nService.translate('app.title') }}
+      </a>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="end">
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        (click)="switchLanguage('en')"
+        [class.bg-white]="currentLanguage === 'en'"
+        [class.text-sky-800]="currentLanguage === 'en'"
+        [class.bg-transparent]="currentLanguage !== 'en'"
+        [class.text-white]="currentLanguage !== 'en'"
+        class="px-3 py-1 rounded hover:bg-white hover:text-sky-800 transition-colors font-semibold"
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        (click)="switchLanguage('es')"
+        [class.bg-white]="currentLanguage === 'es'"
+        [class.text-sky-800]="currentLanguage === 'es'"
+        [class.bg-transparent]="currentLanguage !== 'es'"
+        [class.text-white]="currentLanguage !== 'es'"
+        class="px-3 py-1 rounded hover:bg-white hover:text-sky-800 transition-colors font-semibold"
+      >
+        ES
+      </button>
+    </div>
+  </ng-template>
+</p-menubar>

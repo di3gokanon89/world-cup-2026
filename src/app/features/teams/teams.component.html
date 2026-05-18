@@ -1,0 +1,63 @@
+<div class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-8">{{ 'teams.title' | i18n }}</h1>
+
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+
+    @if (error) {
+      <p-message severity="error">{{ error }}</p-message>
+    }
+
+    @if (!loading && !error && teams.length === 0) {
+      <p-card class="text-center py-12">
+        <p class="text-xl mb-4 text-slate-600">{{ 'teams.noTeams' | i18n }}</p>
+        <p class="text-sm text-slate-600">{{ 'teams.checkLater' | i18n }}</p>
+      </p-card>
+    }
+
+    @if (!loading && teams.length > 0) {
+      <p-table [value]="teams" [paginator]="true" [rows]="9" [rowsPerPageOptions]="[6, 9, 12]">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ 'teams.team' | i18n }}</th>
+            <th>{{ 'teams.country' | i18n }}</th>
+            <th>{{ 'teams.coach' | i18n }}</th>
+            <th>{{ 'teams.fifaRanking' | i18n }}</th>
+            <th>{{ 'teams.worldCupWins' | i18n }}</th>
+            <th>{{ 'teams.actions' | i18n }}</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-team>
+          <tr>
+            <td>
+              <div class="flex items-center gap-3">
+                @if (team.flag) {
+                  <img [src]="team.flag" [alt]="team.name" class="w-10 h-8 object-cover rounded">
+                }
+                <span class="font-semibold">{{ formatTeamName(team.name) }}</span>
+              </div>
+            </td>
+            <td>
+              <p-tag [value]="team.countryCode"></p-tag>
+            </td>
+            <td>{{ team.coach || 'N/A' }}</td>
+            <td>{{ team.fifaRanking ? '#' + team.fifaRanking : 'N/A' }}</td>
+            <td>{{ team.worldCupWins || '0' }}</td>
+            <td>
+              <p-button 
+                icon="pi pi-arrow-right" 
+                [routerLink]="['/teams', team.id]"
+                rounded
+                text
+              ></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </div>
+</div>

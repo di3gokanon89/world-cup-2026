@@ -1,0 +1,129 @@
+<div class="min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <p-button 
+      icon="pi pi-arrow-left" 
+      label="Back to Teams" 
+      routerLink="/teams"
+      class="mb-6"
+    ></p-button>
+
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+
+    @if (error) {
+      <p-message severity="error">{{ error }}</p-message>
+    }
+
+    @if (!loading && team) {
+      <div class="space-y-6">
+        <!-- Team Header -->
+        <p-card class="bg-gradient-to-r from-sky-600 to-blue-800 text-white">
+          <div class="flex items-center gap-6">
+            @if (team.flag) {
+              <img [src]="team.flag" [alt]="team.name" class="w-24 h-18 object-cover rounded-lg shadow-lg">
+            }
+            <div>
+              <h1 class="text-4xl font-bold mb-2">{{ team.name }}</h1>
+              <div class="flex gap-3">
+                <p-tag [value]="team.countryCode" class="bg-white/20 text-white border-white/30"></p-tag>
+                @if (team.group) {
+                  <p-tag [value]="'Group ' + team.group" severity="info" class="bg-white/20 text-white border-white/30"></p-tag>
+                }
+              </div>
+            </div>
+          </div>
+        </p-card>
+
+        <!-- Team Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <p-card class="text-center">
+            <div class="text-3xl font-bold text-sky-600 mb-1">{{ team.matchesPlayed || 0 }}</div>
+            <div class="text-sm text-slate-600">Matches</div>
+          </p-card>
+          <p-card class="text-center">
+            <div class="text-3xl font-bold text-green-600 mb-1">{{ team.wins || 0 }}</div>
+            <div class="text-sm text-slate-600">Wins</div>
+          </p-card>
+          <p-card class="text-center">
+            <div class="text-3xl font-bold text-yellow-600 mb-1">{{ team.draws || 0 }}</div>
+            <div class="text-sm text-slate-600">Draws</div>
+          </p-card>
+          <p-card class="text-center">
+            <div class="text-3xl font-bold text-red-600 mb-1">{{ team.losses || 0 }}</div>
+            <div class="text-sm text-slate-600">Losses</div>
+          </p-card>
+        </div>
+
+        <!-- Team Details -->
+        <p-card header="Team Details">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            @if (team.coach) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">Coach</span>
+                <span class="font-medium text-slate-800">{{ team.coach }}</span>
+              </div>
+            }
+            @if (team.fifaRanking) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">FIFA Ranking</span>
+                <span class="font-medium text-slate-800">#{{ team.fifaRanking }}</span>
+              </div>
+            }
+            @if (team.worldCupWins) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">World Cup Wins</span>
+                <span class="font-medium text-slate-800">{{ team.worldCupWins }}</span>
+              </div>
+            }
+            @if (team.goalsFor) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">Goals For</span>
+                <span class="font-medium text-slate-800">{{ team.goalsFor }}</span>
+              </div>
+            }
+            @if (team.goalsAgainst) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">Goals Against</span>
+                <span class="font-medium text-slate-800">{{ team.goalsAgainst }}</span>
+              </div>
+            }
+            @if (team.goalDifference) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">Goal Difference</span>
+                <span class="font-medium text-slate-800">{{ team.goalDifference }}</span>
+              </div>
+            }
+            @if (team.points) {
+              <div class="flex justify-between">
+                <span class="text-slate-600">Points</span>
+                <span class="font-medium text-slate-800">{{ team.points }}</span>
+              </div>
+            }
+          </div>
+        </p-card>
+
+        <!-- Squad -->
+        @if (team.players && team.players.length > 0) {
+          <p-card header="Squad">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              @for (player of team.players; track player.id) {
+                <div class="bg-slate-50 p-4 rounded-lg flex items-center gap-4">
+                  <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center">
+                    <img src="assets/images/logo/logo-wc-2026.png" alt="FIFA World Cup 2026" class="h-8 w-auto">
+                  </div>
+                  <div>
+                    <p class="font-bold text-slate-800">{{ player.name }}</p>
+                    <p class="text-sm text-slate-600">{{ player.position }} - #{{ player.jerseyNumber }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </p-card>
+        }
+      </div>
+    }
+  </div>
+</div>

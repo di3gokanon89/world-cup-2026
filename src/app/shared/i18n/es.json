@@ -1,0 +1,187 @@
+{
+  "app": {
+    "title": "Copa Mundial 2026"
+  },
+  "home": {
+    "hero": {
+      "title": "Copa Mundial 2026",
+      "subtitle": "Experimenta la emoción del torneo de fútbol más grande",
+      "exploreTeams": "Explorar Equipos",
+      "viewMatches": "Ver Partidos"
+    },
+    "features": {
+      "title": "Características del Torneo",
+      "teams": {
+        "title": "48 Equipos",
+        "description": "La Copa Mundial más grande con 48 naciones compitiendo por la gloria."
+      },
+      "stadiums": {
+        "title": "16 Estadios",
+        "description": "Los partidos se jugarán en 16 estadios de última generación en Estados Unidos, Canadá y México."
+      },
+      "matches": {
+        "title": "104 Partidos",
+        "description": "Un formato de torneo expandido con 104 partidos emocionantes para determinar al campeón mundial."
+      }
+    },
+    "stats": {
+      "title": "Estadísticas del Torneo",
+      "teams": "Equipos",
+      "matches": "Partidos",
+      "stadiums": "Estadios",
+      "countries": "Países"
+    }
+  },
+  "header": {
+    "home": "Inicio",
+    "teams": "Equipos",
+    "matches": "Partidos",
+    "standings": "Clasificación",
+    "stadiums": "Estadios",
+    "knockout": "Eliminatorias"
+  },
+  "matches": {
+    "title": "Partidos",
+    "noMatches": "No se encontraron partidos",
+    "checkLater": "Vuelve más tarde para ver actualizaciones",
+    "loading": "Cargando partidos...",
+    "group": "Grupo",
+    "stage": {
+      "groupStage": "Fase de Grupos",
+      "group_stage": "Fase de Grupos",
+      "GROUP_STAGE": "Fase de Grupos",
+      "round16": "Octavos de Final",
+      "round_16": "Octavos de Final",
+      "ROUND_16": "Octavos de Final",
+      "quarter": "Cuartos de Final",
+      "quarter_finals": "Cuartos de Final",
+      "QUARTER_FINALS": "Cuartos de Final",
+      "semi": "Semifinales",
+      "semi_finals": "Semifinales",
+      "SEMI_FINALS": "Semifinales",
+      "final": "Final",
+      "FINAL": "Final",
+      "thirdPlace": "Partido por el Tercer Puesto",
+      "third_place": "Partido por el Tercer Puesto",
+      "THIRD_PLACE": "Partido por el Tercer Puesto"
+    }
+  },
+  "teams": {
+    "title": "Equipos",
+    "noTeams": "No se encontraron equipos",
+    "checkLater": "Vuelve más tarde para ver actualizaciones",
+    "team": "Equipo",
+    "country": "País",
+    "coach": "Entrenador",
+    "fifaRanking": "Ranking FIFA",
+    "worldCupWins": "Copas del Mundo",
+    "actions": "Acciones"
+  },
+  "standings": {
+    "title": "Clasificación",
+    "noGroups": "No se encontraron grupos",
+    "noStandings": "No se encontró la clasificación",
+    "checkLater": "Vuelve más tarde para ver actualizaciones",
+    "played": "Jugados",
+    "won": "Ganados",
+    "drawn": "Empatados",
+    "lost": "Perdidos",
+    "gf": "GF",
+    "ga": "GC",
+    "gd": "DG",
+    "points": "Puntos",
+    "legend": {
+      "title": "Leyenda",
+      "q": "Clasificado",
+      "e": "Eliminado"
+    }
+  },
+  "stadiums": {
+    "title": "Estadios",
+    "noStadiums": "No se encontraron estadios",
+    "checkLater": "Vuelve más tarde para ver actualizaciones",
+    "capacity": "Capacidad",
+    "matches": "Partidos",
+    "city": "Ciudad",
+    "country": "País"
+  },
+  "knockout": {
+    "title": "Fase de Eliminatorias",
+    "round16": "Octavos de Final",
+    "quarter": "Cuartos de Final",
+    "semi": "Semifinales",
+    "final": "Final",
+    "thirdPlace": "Partido por el Tercer Puesto",
+    "loading": "Cargando fase de eliminatorias...",
+    "error": "Error al cargar la fase de eliminatorias. Por favor, intenta de nuevo más tarde."
+  },
+  "matchDetail": {
+    "backToMatches": "Volver a Partidos",
+    "matchInfo": "Información del Partido",
+    "stage": "Fase",
+    "group": "Grupo",
+    "status": "Estado",
+    "date": "Fecha",
+    "venue": "Sede",
+    "stadium": "Estadio",
+    "referee": "Árbitro",
+    "attendance": "Asistencia",
+    "scoreDetails": "Detalles del Marcador",
+    "homeTeam": "Equipo Local",
+    "awayTeam": "Equipo Visitante"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error. Por favor intenta de nuevo más tarde.",
+    "tbd": "Por Determinar",
+    "vs": "VS"
+  },
+  "teamNames": {
+    "argentina": "Argentina",
+    "australia": "Australia",
+    "belgium": "Bélgica",
+    "brazil": "Brasil",
+    "cameroon": "Camerún",
+    "canada": "Canadá",
+    "cape_verde": "Cabo Verde",
+    "costa_rica": "Costa Rica",
+    "croatia": "Croacia",
+    "czech_republic": "República Checa",
+    "denmark": "Dinamarca",
+    "dr_congo": "RD Congo",
+    "ecuador": "Ecuador",
+    "egypt": "Egipto",
+    "england": "Inglaterra",
+    "france": "Francia",
+    "germany": "Alemania",
+    "ghana": "Ghana",
+    "iran": "Irán",
+    "ivory_coast": "Costa de Marfil",
+    "italy": "Italia",
+    "japan": "Japón",
+    "jordan": "Jordania",
+    "mexico": "México",
+    "morocco": "Marruecos",
+    "netherlands": "Países Bajos",
+    "new_zealand": "Nueva Zelanda",
+    "norway": "Noruega",
+    "panama": "Panamá",
+    "poland": "Polonia",
+    "portugal": "Portugal",
+    "saudi_arabia": "Arabia Saudita",
+    "scotland": "Escocia",
+    "senegal": "Senegal",
+    "serbia": "Serbia",
+    "south_africa": "Sudáfrica",
+    "south_korea": "Corea del Sur",
+    "spain": "España",
+    "sweden": "Suecia",
+    "switzerland": "Suiza",
+    "tunisia": "Túnez",
+    "turkey": "Turquía",
+    "usa": "Estados Unidos",
+    "united_states": "Estados Unidos",
+    "uruguay": "Uruguay",
+    "wales": "Gales"
+  }
+}
